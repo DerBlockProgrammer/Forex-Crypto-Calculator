@@ -1,0 +1,169 @@
+<div class="crypto-wrap">
+
+  <!-- Header -->
+  <div class="page-header">
+    <p class="section-title">// Krypto Rechner</p>
+    <div class="header-right">
+      <span class="updated" *ngIf="lastUpdated">Stand: {{ lastUpdated }}</span>
+      <button class="refresh-btn" (click)="loadPrices()" [disabled]="loading">↻</button>
+      <select class="select-mini" [(ngModel)]="selectedFiat" (ngModelChange)="loadPrices()">
+        <option *ngFor="let c of fiatCurrencies" [value]="c">{{ c }}</option>
+      </select>
+    </div>
+  </div>
+
+  <div *ngIf="loading" class="loading-msg">// Kurse werden geladen…</div>
+  <div *ngIf="error" class="error-msg">{{ error }}</div>
+
+  <!-- Live Kurse -->
+  <div class="card" *ngIf="!loading">
+    <p class="section-title">Live Kurse (Top 6)</p>
+    <div class="price-grid">
+      <div class="price-item" *ngFor="let coin of prices.slice(0,6)">
+        <div class="coin-info">
+          <span class="coin-symbol">{{ coin.symbol.toUpperCase() }}</span>
+          <span class="coin-name">{{ coin.name }}</span>
+        </div>
+        <div class="coin-price">
+          <span class="price">{{ formatCurrency(coin.current_price) }} {{ selectedFiat }}</span>
+          <span class="change" [class.pos]="coin.price_change_percentage_24h > 0" [class.neg]="coin.price_change_percentage_24h < 0">
+            {{ formatPct(coin.price_change_percentage_24h) }}
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Konverter -->
+  <div class="card" *ngIf="!loading">
+    <p class="section-title">Krypto → Fiat Konverter</p>
+    <div class="grid-2">
+      <div class="field">
+        <label class="label">Coin</label>
+        <select class="select-field" [(ngModel)]="convertFrom">
+          <option *ngFor="let c of prices" [value]="c.id">{{ c.symbol.toUpperCase() }} — {{ c.name }}</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="label">Menge</label>
+        <input class="input-field" type="number" [(ngModel)]="convertAmount" min="0" step="0.001">
+      </div>
+    </div>
+
+    <div class="convert-result">
+      <div class="convert-row">
+        <span class="convert-label">Kurs</span>
+        <span class="convert-val">1 {{ convertFromSymbol }} = {{ formatCurrency(convertRate) }} {{ selectedFiat }}</span>
+      </div>
+      <div class="convert-row convert-row--main">
+        <span class="convert-label">Ergebnis</span>
+        <span class="convert-val hi">{{ formatCurrency(convertResult) }} {{ selectedFiat }}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Portfolio -->
+  <div class="card" *ngIf="!loading">
+    <p class="section-title">Portfolio Tracker</p>
+
+    <!-- Übersicht -->
+    <div class="portfolio-summary">
+      <div class="summary-item">
+        <span class="summary-label">Investiert</span>
+        <span class="summary-val">{{ formatCurrency(totalInvested) }} {{ selectedFiat }}</span>
+      </div>
+      <div class="summary-item">
+        <span class="summary-label">Aktuell</span>
+        <span class="summary-val">{{ formatCurrency(totalCurrent) }} {{ selectedFiat }}</span>
+      </div>
+      <div class="summary-item">
+        <span class="summary-label">Gesamt P&L</span>
+        <span class="summary-val" [class.pos]="totalPnl >= 0" [class.neg]="totalPnl < 0">
+          {{ totalPnlFormatted }}
+        </span>
+      </div>
+    </div>
+
+    <!-- Einträge -->
+    <div class="portfolio-list">
+      <div class="portfolio-row" *ngFor="let r of portfolioResults; let i = index">
+        <div class="portfolio-coin">
+          <span class="coin-symbol">{{ r.symbol }}</span>
+          <span class="portfolio-amount">{{ r.amount }} Stück</span>
+        </div>
+        <div class="portfolio-values">
+          <span class="portfolio-current">{{ formatCurrency(r.currentValue) }} {{ selectedFiat }}</span>
+          <span [class.pos]="r.pnl >= 0" [class.neg]="r.pnl < 0" class="portfolio-pnl">
+            {{ formatPnl(r.pnl, r.pnlPercent) }}
+          </span>
+        </div>
+        <button class="remove-btn" (click)="removeEntry(i)" aria-label="Eintrag entfernen">✕</button>
+      </div>
+    </div>
+
+    <!-- Neu hinzufügen -->
+    <div class="add-entry">
+      <p class="section-title" style="margin-top:0.75rem">Eintrag hinzufügen</p>
+      <div class="grid-2">
+        <div class="field">
+          <label class="label">Coin</label>
+          <select class="select-field" [(ngModel)]="newEntry.coin">
+            <option *ngFor="let c of prices" [value]="c.id">{{ c.symbol.toUpperCase() }}</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="label">Menge</label>
+          <input class="input-field" type="number" [(ngModel)]="newEntry.amount" min="0" step="0.001">
+        </div>
+        <div class="field span-2">
+          <label class="label">Kaufpreis ({{ selectedFiat }})</label>
+          <input class="input-field" type="number" [(ngModel)]="newEntry.buyPrice" min="0">
+        </div>
+      </div>
+      <button class="btn-primary" style="margin-top:0.6rem" (click)="addPortfolioEntry()">+ Hinzufügen</button>
+    </div>
+  </div>
+
+  <!-- Simulator -->
+  <div class="card" *ngIf="!loading">
+    <p class="section-title">Gewinn/Verlust Simulator</p>
+    <div class="grid-2">
+      <div class="field">
+        <label class="label">Coin</label>
+        <select class="select-field" [(ngModel)]="simCoin">
+          <option *ngFor="let c of prices" [value]="c.id">{{ c.symbol.toUpperCase() }}</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="label">Menge</label>
+        <input class="input-field" type="number" [(ngModel)]="simAmount" min="0" step="0.001">
+      </div>
+    </div>
+
+    <div class="sim-slider-wrap">
+      <label class="label">Kursveränderung: <span [class.pos]="simChange > 0" [class.neg]="simChange < 0">{{ simChangeFormatted }}</span></label>
+      <input type="range" class="sim-slider" [(ngModel)]="simChange" min="-90" max="200" step="1">
+      <div class="sim-range-labels">
+        <span>-90%</span><span>0%</span><span>+200%</span>
+      </div>
+    </div>
+
+    <div class="sim-result">
+      <div class="sim-row">
+        <span>Aktueller Wert</span>
+        <span>{{ formatCurrency(simCurrentValue) }} {{ selectedFiat }}</span>
+      </div>
+      <div class="sim-row">
+        <span>Wert nach {{ simChangeFormatted }}</span>
+        <span [class.pos]="simChange > 0" [class.neg]="simChange < 0">{{ formatCurrency(simNewValue) }} {{ selectedFiat }}</span>
+      </div>
+      <div class="sim-row sim-row--total">
+        <span>Differenz</span>
+        <span [class.pos]="simDiff > 0" [class.neg]="simDiff < 0">
+          {{ simDiffFormatted }} {{ selectedFiat }}
+        </span>
+      </div>
+    </div>
+  </div>
+
+</div>

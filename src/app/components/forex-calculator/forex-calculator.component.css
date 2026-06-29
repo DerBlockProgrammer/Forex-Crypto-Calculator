@@ -1,0 +1,86 @@
+.forex-wrap { padding-bottom: 1rem; }
+
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.6rem;
+}
+
+.live-badge {
+  font-size: 0.6rem;
+  color: var(--green);
+  letter-spacing: 0.1em;
+  animation: pulse 2s infinite;
+}
+
+.field { display: flex; flex-direction: column; }
+.span-2 { grid-column: span 2; }
+
+.input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.input-wrap .input-field { padding-right: 2.8rem; }
+.input-suffix {
+  position: absolute;
+  right: 0.75rem;
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.stat-display {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 0.6rem 0.85rem;
+  font-size: 0.82rem;
+  color: var(--cyan);
+  font-weight: 700;
+}
+
+/* RR Banner */
+.rr-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.65rem 0.9rem;
+  border-radius: 7px;
+  margin-bottom: 0.75rem;
+  border: 1px solid transparent;
+}
+.rr-good  { background: var(--green-faint); border-color: rgba(0,255,136,0.2); }
+.rr-ok    { background: var(--cyan-faint);  border-color: rgba(0,229,255,0.2); }
+.rr-bad   { background: var(--red-faint);   border-color: rgba(255,68,102,0.2); }
+
+.rr-label { font-size: 0.65rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; }
+.rr-value { font-size: 1rem; font-weight: 700; color: var(--text); }
+.rr-hint  { font-size: 0.65rem; }
+.rr-good .rr-hint  { color: var(--green); }
+.rr-ok .rr-hint    { color: var(--cyan); }
+.rr-bad .rr-hint   { color: var(--red); }
+
+/* Pip visualisation bar */
+.pip-bar-wrap { margin-top: 1rem; }
+.pip-bar {
+  display: flex;
+  height: 6px;
+  border-radius: 3px;
+  overflow: hidden;
+  margin-bottom: 0.4rem;
+}
+.pip-sl { background: var(--red); transition: width 0.3s; }
+.pip-tp { background: var(--green); transition: width 0.3s; }
+.pip-bar-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.65rem;
+}
+.pip-bar-labels .neg { color: var(--red); }
+.pip-bar-labels .pos { color: var(--green); }
+
+@media (max-width: 520px) {
+  .span-2 { grid-column: span 1; }
+}

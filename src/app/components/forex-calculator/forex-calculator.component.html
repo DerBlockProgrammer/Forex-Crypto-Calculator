@@ -1,0 +1,122 @@
+<div class="forex-wrap">
+
+  <div class="page-header">
+    <p class="section-title">// Forex Positionsrechner</p>
+    <span class="live-badge">● LIVE</span>
+  </div>
+
+  <!-- Konto & Risiko -->
+  <div class="card">
+    <p class="section-title">Konto & Risiko</p>
+    <div class="grid-2">
+      <div class="field">
+        <label class="label">Kontostand</label>
+        <div class="input-wrap">
+          <input class="input-field" type="number" [(ngModel)]="accountBalance" (ngModelChange)="calculate()" min="1">
+          <span class="input-suffix">{{ currency }}</span>
+        </div>
+      </div>
+      <div class="field">
+        <label class="label">Kontowährung</label>
+        <select class="select-field" [(ngModel)]="currency" (ngModelChange)="calculate()">
+          <option *ngFor="let c of currencies" [value]="c">{{ c }}</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="label">Risiko %</label>
+        <div class="input-wrap">
+          <input class="input-field" type="number" [(ngModel)]="riskPercent" (ngModelChange)="calculate()" min="0.1" max="100" step="0.1">
+          <span class="input-suffix">%</span>
+        </div>
+      </div>
+      <div class="field">
+        <label class="label">Max. Risiko</label>
+        <div class="stat-display">
+          {{ formatCurrency(accountBalance * riskPercent / 100) }} {{ currency }}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Trade Setup -->
+  <div class="card">
+    <p class="section-title">Trade Setup</p>
+    <div class="grid-2">
+      <div class="field span-2">
+        <label class="label">Währungspaar</label>
+        <select class="select-field" [(ngModel)]="pair" (ngModelChange)="calculate()">
+          <option *ngFor="let p of pairs" [value]="p">{{ p }}</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="label">Stop-Loss (Pips)</label>
+        <input class="input-field" type="number" [(ngModel)]="stopLossPips" (ngModelChange)="calculate()" min="1">
+      </div>
+      <div class="field">
+        <label class="label">Take-Profit (Pips)</label>
+        <input class="input-field" type="number" [(ngModel)]="takeProfitPips" (ngModelChange)="calculate()" min="1">
+      </div>
+      <div class="field">
+        <label class="label">Spread (Pips)</label>
+        <input class="input-field" type="number" [(ngModel)]="spread" (ngModelChange)="calculate()" min="0" step="0.1">
+      </div>
+      <div class="field">
+        <label class="label">Kurs ({{ pair }})</label>
+        <div class="stat-display">{{ currentRate }}</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ergebnis -->
+  <div class="card result-section" *ngIf="result">
+    <p class="section-title">Ergebnis</p>
+
+    <div class="rr-banner" [class.rr-good]="result.riskRewardRatio >= 2" [class.rr-ok]="result.riskRewardRatio >= 1 && result.riskRewardRatio < 2" [class.rr-bad]="result.riskRewardRatio < 1">
+      <span class="rr-label">Risk/Reward</span>
+      <span class="rr-value">1 : {{ result.riskRewardRatio }}</span>
+      <span class="rr-hint">{{ result.riskRewardRatio >= 2 ? '✓ Empfohlen' : result.riskRewardRatio >= 1 ? '~ Akzeptabel' : '✗ Zu riskant' }}</span>
+    </div>
+
+    <div class="result-card">
+      <div class="result-row">
+        <span class="key">Positionsgröße</span>
+        <span class="val hi">{{ result.positionSize }} Lots</span>
+      </div>
+      <div class="result-row">
+        <span class="key">Pip-Wert</span>
+        <span class="val">{{ formatCurrency(result.pipValue) }} {{ currency }}</span>
+      </div>
+      <div class="result-row">
+        <span class="key">Max. Verlust (SL)</span>
+        <span class="val neg">- {{ formatCurrency(result.potentialLoss) }} {{ currency }}</span>
+      </div>
+      <div class="result-row">
+        <span class="key">Brutto-Gewinn (TP)</span>
+        <span class="val pos">+ {{ formatCurrency(result.potentialProfit) }} {{ currency }}</span>
+      </div>
+      <div class="result-row">
+        <span class="key">Spread-Kosten</span>
+        <span class="val neg">- {{ formatCurrency(result.spreadCost) }} {{ currency }}</span>
+      </div>
+      <div class="result-row">
+        <span class="key">Netto-Gewinn</span>
+        <span class="val" [class.pos]="result.netProfit > 0" [class.neg]="result.netProfit < 0">
+          {{ result.netProfit > 0 ? '+' : '' }}{{ formatCurrency(result.netProfit) }} {{ currency }}
+        </span>
+      </div>
+    </div>
+
+    <!-- Pip-Leiste -->
+    <div class="pip-bar-wrap">
+      <div class="pip-bar">
+        <div class="pip-sl" [style.width.%]="stopLossPips / (stopLossPips + takeProfitPips) * 100"></div>
+        <div class="pip-tp" [style.width.%]="takeProfitPips / (stopLossPips + takeProfitPips) * 100"></div>
+      </div>
+      <div class="pip-bar-labels">
+        <span class="neg">SL {{ stopLossPips }} Pips</span>
+        <span class="pos">TP {{ takeProfitPips }} Pips</span>
+      </div>
+    </div>
+  </div>
+
+</div>

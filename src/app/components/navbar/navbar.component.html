@@ -1,0 +1,27 @@
+<header class="navbar">
+  <div class="brand">
+    <span class="brand-symbol">◈</span>
+    <span class="brand-name">TradeCalc</span>
+  </div>
+
+  <nav class="tabs" role="tablist">
+    <button
+      class="tab"
+      [class.tab--active]="activeTab === 'forex'"
+      (click)="select('forex')"
+      role="tab"
+      [attr.aria-selected]="activeTab === 'forex'"
+    >
+      <span class="tab-dot"></span> Forex
+    </button>
+    <button
+      class="tab"
+      [class.tab--active]="activeTab === 'crypto'"
+      (click)="select('crypto')"
+      role="tab"
+      [attr.aria-selected]="activeTab === 'crypto'"
+    >
+      <span class="tab-dot"></span> Krypto
+    </button>
+  </nav>
+</header>

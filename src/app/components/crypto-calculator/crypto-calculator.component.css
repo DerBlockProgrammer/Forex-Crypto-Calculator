@@ -1,0 +1,173 @@
+.crypto-wrap { padding-bottom: 1rem; }
+
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.6rem;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.header-right { display: flex; align-items: center; gap: 0.5rem; }
+.updated { font-size: 0.6rem; color: var(--text-muted); }
+
+.refresh-btn {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  width: 28px; height: 28px;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.refresh-btn:hover { color: var(--cyan); }
+.refresh-btn:disabled { opacity: 0.4; cursor: default; }
+
+.select-mini {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  color: var(--text);
+  font-size: 0.7rem;
+  font-family: var(--font);
+  padding: 0.3rem 0.5rem;
+  outline: none;
+  cursor: pointer;
+}
+
+/* Price grid */
+.price-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+.price-item {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 0.6rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+.coin-info { display: flex; align-items: baseline; gap: 0.4rem; }
+.coin-symbol { font-size: 0.78rem; font-weight: 700; color: var(--text); }
+.coin-name { font-size: 0.6rem; color: var(--text-muted); }
+.coin-price { display: flex; flex-direction: column; }
+.price { font-size: 0.72rem; color: var(--text-secondary); }
+.change { font-size: 0.65rem; font-weight: 700; }
+
+/* Convert */
+.convert-result {
+  margin-top: 0.75rem;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  overflow: hidden;
+}
+.convert-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 0.85rem;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.75rem;
+}
+.convert-row:last-child { border-bottom: none; }
+.convert-row--main { background: var(--cyan-faint); }
+.convert-label { color: var(--text-muted); }
+.convert-val { font-weight: 700; color: var(--text); }
+.convert-val.hi { color: var(--cyan); font-size: 0.9rem; }
+
+/* Portfolio */
+.portfolio-summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.summary-item {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 0.55rem 0.7rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+.summary-label { font-size: 0.58rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; }
+.summary-val { font-size: 0.72rem; font-weight: 700; color: var(--text); }
+
+.portfolio-list { display: flex; flex-direction: column; gap: 0.4rem; }
+.portfolio-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 0.55rem 0.75rem;
+}
+.portfolio-coin { display: flex; flex-direction: column; min-width: 50px; }
+.portfolio-amount { font-size: 0.6rem; color: var(--text-muted); }
+.portfolio-values { display: flex; flex-direction: column; align-items: flex-end; flex: 1; }
+.portfolio-current { font-size: 0.75rem; font-weight: 700; color: var(--text); }
+.portfolio-pnl { font-size: 0.65rem; font-weight: 700; }
+
+.remove-btn {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 0.7rem;
+  padding: 0.25rem;
+  transition: color 0.2s;
+}
+.remove-btn:hover { color: var(--red); }
+
+.field { display: flex; flex-direction: column; }
+.span-2 { grid-column: span 2; }
+
+/* Simulator */
+.sim-slider-wrap { margin: 0.75rem 0; }
+.sim-slider {
+  width: 100%;
+  margin: 0.4rem 0 0.2rem;
+  accent-color: var(--cyan);
+  cursor: pointer;
+}
+.sim-range-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.6rem;
+  color: var(--text-muted);
+}
+
+.sim-result {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  overflow: hidden;
+}
+.sim-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.5rem 0.85rem;
+  font-size: 0.75rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-secondary);
+}
+.sim-row:last-child { border-bottom: none; }
+.sim-row--total { font-weight: 700; color: var(--text); }
+
+.pos { color: var(--green) !important; }
+.neg { color: var(--red) !important; }
+.hi  { color: var(--cyan) !important; }
+
+@media (max-width: 520px) {
+  .price-grid { grid-template-columns: 1fr; }
+  .portfolio-summary { grid-template-columns: 1fr 1fr; }
+  .span-2 { grid-column: span 1; }
+}

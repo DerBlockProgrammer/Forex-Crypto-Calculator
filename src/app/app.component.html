@@ -1,0 +1,8 @@
+<app-navbar [activeTab]="activeTab" (tabChange)="onTabChange($event)"></app-navbar>
+
+<main class="main-content">
+  <div class="container">
+    <app-forex-calculator *ngIf="activeTab === 'forex'"></app-forex-calculator>
+    <app-crypto-calculator *ngIf="activeTab === 'crypto'"></app-crypto-calculator>
+  </div>
+</main>
